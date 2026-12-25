@@ -52,9 +52,11 @@ lint: lint/yaml lint/actions lint/renovate
 # test
 #-------------------------------------------------------------------------------
 
-## Run tests
+## Test the preset rules with Renovate's rule engine
 test:
-	@echo "[INFO] No tests defined."
+	@test -d node_modules/renovate || (echo "[ERROR] renovate is not installed. Run 'npm ci'." && exit 1)
+	@echo "[INFO] Testing presets in '$(REPO_NAME)'."
+	@node --test tests/*.test.mjs
 .PHONY: test
 
 ## Run all linters and tests
