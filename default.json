@@ -4,9 +4,22 @@
   "extends": [
     "config:best-practices",
     ":semanticCommits",
+    ":enablePreCommit",
     "customManagers:dockerfileVersions",
     "customManagers:githubActionsVersions",
+    "customManagers:makefileVersions",
+    "security:minimumReleaseAgePypi",
     "schedule:weekly"
   ],
-  "osvVulnerabilityAlerts": true
+  "labels": ["dependencies"],
+  "osvVulnerabilityAlerts": true,
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Wait until GitHub releases and tags, which include Actions, are at least 3 days old",
+      "matchDatasources": ["github-releases", "github-tags"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "3 days"
+    }
+  ]
 }

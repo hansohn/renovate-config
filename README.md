@@ -33,10 +33,11 @@ changes in one place.
 ## Highlights
 
 - **Maintainer best practices** // Builds on `config:best-practices`, which pins image and action digests and flags abandoned packages
-- **Annotated versions** // Updates `_VERSION` values marked with a `# renovate:` comment in Dockerfiles and workflows
+- **Annotated versions** // Updates `_VERSION` values marked with a `# renovate:` comment in Dockerfiles, Makefiles and workflows
+- **Release-age wait** // Holds npm, PyPI and GitHub releases for 3 days, so bad releases can surface first
 - **Cautious automerge** // Opt-in, waits 14 days, and leaves risky updates for review
 - **Security alerts** // Raises fixes for known vulnerabilities without waiting for the weekly schedule
-- **Validated in CI** // Every preset passes `renovate-config-validator` in strict mode
+- **Tested in CI** // Presets pass the strict config validator and tests that run Renovate's own rule engine
 
 ## Prerequisites
 
@@ -79,7 +80,18 @@ Add this `renovate.json` to a repository:
 | `automerge.json` | `github>hansohn/renovate-config:automerge` | Automerges low-risk updates |
 
 List `automerge` last. Later rules win, and its 14-day wait must override the
-shorter npm wait in the base preset.
+3-day wait in the base preset.
+
+### Base preset
+
+`default.json` extends `config:best-practices` and adds:
+
+- A weekly schedule, semantic commits and the `dependencies` label. A repo that sets `labels` replaces that label.
+- A 3-day wait for PyPI packages and GitHub releases and tags, which include Actions. npm already has one.
+- Updates for annotated versions, pre-commit hooks and `go mod tidy`.
+
+A repo with an `enabledManagers` list gets only the managers on that list, so
+add `pre-commit`, `gomod` or `custom.regex` where the repo needs them.
 
 ### Automerge policy
 
@@ -111,6 +123,8 @@ Put a comment above any variable that ends in `_VERSION`:
 ARG TERRAFORM_VERSION=1.17.3
 ```
 
+This works in Dockerfiles, Makefiles and GitHub workflows.
+
 ### Move an existing repo
 
 1. Replace the `extends` list with the presets above.
@@ -132,6 +146,7 @@ run. To control that, extend a tag: `github>hansohn/renovate-config#v1.0.0`.
 | Path | Purpose |
 | ---- | ------- |
 | `default.json`, `terraform.json`, `automerge.json` | Shared presets |
+| `tests/` | Preset tests |
 | `renovate.json` | Renovate config for this repo |
 | `package.json`, `package-lock.json` | Pinned Renovate version for validation |
 | `.github/` | Code owners, release-note categories |
@@ -145,7 +160,7 @@ run. To control that, extend a tag: `github>hansohn/renovate-config#v1.0.0`.
 npm ci       # install the Renovate validator
 make help    # list targets
 make lint    # run yamllint, actionlint, zizmor and the Renovate validator
-make test    # run tests
+make test    # test the preset rules
 ```
 
 > [!TIP]
