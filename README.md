@@ -87,7 +87,7 @@ List `automerge` last. Later rules win, and its 14-day wait must override the
 `default.json` extends `config:best-practices` and adds:
 
 - A weekly schedule, semantic commits and the `dependencies` label. A repo that sets `labels` replaces that label.
-- A 3-day wait for PyPI packages, Go modules, and GitHub releases and tags, which include Actions. npm already has one.
+- A 3-day wait for PyPI packages, Go modules and toolchains, and GitHub releases and tags, which include Actions. npm already has one. Go modules pinned to an untagged commit can skip the wait.
 - Updates for annotated versions, pre-commit hooks and `go mod tidy`.
 
 A repo with an `enabledManagers` list gets only the managers on that list, so

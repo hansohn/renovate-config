@@ -77,7 +77,7 @@ test('base preset never automerges', async () => {
 });
 
 test('base preset waits 3 days for npm, PyPI, Go and GitHub releases', async () => {
-  for (const datasource of ['npm', 'pypi', 'go', 'github-releases', 'github-tags']) {
+  for (const datasource of ['npm', 'pypi', 'go', 'golang-version', 'github-releases', 'github-tags']) {
     const { age } = await decide(base, [datasource, 'x', 'minor', '1.0.0']);
     assert.equal(age, '3 days', datasource);
   }
