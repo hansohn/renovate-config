@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>hansohn/renovate-config"
+  ],
+  "description": "Renovate manages GitHub Actions, the Renovate validator and the pinned tool versions declared in workflow env blocks. Updates stay manual, because a change here reaches every repository.",
+  "enabledManagers": [
+    "github-actions",
+    "npm",
+    "custom.regex"
+  ]
+}

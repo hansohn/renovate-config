@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Base preset for every hansohn repository.",
+  "extends": [
+    "config:best-practices",
+    ":semanticCommits",
+    "customManagers:dockerfileVersions",
+    "customManagers:githubActionsVersions",
+    "schedule:weekly"
+  ],
+  "osvVulnerabilityAlerts": true
+}

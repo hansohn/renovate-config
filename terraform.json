@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Terraform and Terragrunt add-on: keep version ranges and skip generated and example code.",
+  "extends": [
+    ":preserveSemverRanges"
+  ],
+  "terraform": {
+    "ignorePaths": [
+      "**/context.tf",
+      "examples/**"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in add-on: automerge low-risk updates once checks pass. List it last in extends.",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Automerge minor and patch updates of stable releases that are at least 14 days old",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "minimumReleaseAge": "14 days",
+      "automerge": true
+    },
+    {
+      "description": "Review minor updates of language runtimes, which can remove features",
+      "matchPackageNames": ["go", "golang", "php", "python", "ruby"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
+    },
+    {
+      "description": "Automerge pins, which freeze the version already in use",
+      "matchUpdateTypes": ["pin", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Automerge Docker image digests that are at least 14 days old. Action digests stay manual, because a moved tag can pass the age check",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": "14 days",
+      "automerge": true
+    },
+    {
+      "description": "Review images from registries other than Docker Hub, which do not report release dates",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^[^/]+\\.[^/]+\\//"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "minimumReleaseAge": null,
+      "automerge": false
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "automerge": false
+  }
+}

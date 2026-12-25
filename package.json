@@ -1,0 +1,12 @@
+{
+  "name": "renovate-config",
+  "private": true,
+  "description": "Pins the Renovate version that validates the presets",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.22.3"
+  },
+  "devDependencies": {
+    "renovate": "45.53.0"
+  }
+}
