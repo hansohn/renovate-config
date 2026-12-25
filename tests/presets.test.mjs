@@ -43,6 +43,8 @@ const decide = async (config, [datasource, packageName, updateType, version]) =>
 const automergeCases = [
   [['pypi', 'yamllint', 'minor', '1.35.0'], true, '14 days'],
   [['npm', 'eslint', 'minor', '9.0.0'], true, '14 days'],
+  [['go', 'github.com/gdamore/tcell/v2', 'minor', 'v2.8.1'], true, '14 days'],
+  [['go', 'github.com/rivo/tview', 'minor', 'v0.42.0'], false, '3 days'],
   [['github-releases', 'rhysd/actionlint', 'patch', '1.7.1'], true, '14 days'],
   [['github-tags', 'actions/checkout', 'minor', 'v7.0.1'], true, '14 days'],
   [['docker', 'hansohn/terraform', 'minor', '1.17.3'], true, '14 days'],
@@ -74,8 +76,8 @@ test('base preset never automerges', async () => {
   }
 });
 
-test('base preset waits 3 days for npm, PyPI and GitHub releases', async () => {
-  for (const datasource of ['npm', 'pypi', 'github-releases', 'github-tags']) {
+test('base preset waits 3 days for npm, PyPI, Go and GitHub releases', async () => {
+  for (const datasource of ['npm', 'pypi', 'go', 'github-releases', 'github-tags']) {
     const { age } = await decide(base, [datasource, 'x', 'minor', '1.0.0']);
     assert.equal(age, '3 days', datasource);
   }

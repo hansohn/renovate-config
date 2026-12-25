@@ -16,8 +16,8 @@
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
-      "description": "Wait until GitHub releases and tags, which include Actions, are at least 3 days old",
-      "matchDatasources": ["github-releases", "github-tags"],
+      "description": "Wait until Go modules and GitHub releases and tags, which include Actions, are at least 3 days old",
+      "matchDatasources": ["github-releases", "github-tags", "go"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "3 days"
     }

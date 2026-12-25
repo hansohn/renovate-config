@@ -34,7 +34,7 @@ changes in one place.
 
 - **Maintainer best practices** // Builds on `config:best-practices`, which pins image and action digests and flags abandoned packages
 - **Annotated versions** // Updates `_VERSION` values marked with a `# renovate:` comment in Dockerfiles, Makefiles and workflows
-- **Release-age wait** // Holds npm, PyPI and GitHub releases for 3 days, so bad releases can surface first
+- **Release-age wait** // Holds npm, PyPI, Go and GitHub releases for 3 days, so bad releases can surface first
 - **Cautious automerge** // Opt-in, waits 14 days, and leaves risky updates for review
 - **Security alerts** // Raises fixes for known vulnerabilities without waiting for the weekly schedule
 - **Tested in CI** // Presets pass the strict config validator and tests that run Renovate's own rule engine
@@ -87,7 +87,7 @@ List `automerge` last. Later rules win, and its 14-day wait must override the
 `default.json` extends `config:best-practices` and adds:
 
 - A weekly schedule, semantic commits and the `dependencies` label. A repo that sets `labels` replaces that label.
-- A 3-day wait for PyPI packages and GitHub releases and tags, which include Actions. npm already has one.
+- A 3-day wait for PyPI packages, Go modules, and GitHub releases and tags, which include Actions. npm already has one.
 - Updates for annotated versions, pre-commit hooks and `go mod tidy`.
 
 A repo with an `enabledManagers` list gets only the managers on that list, so
